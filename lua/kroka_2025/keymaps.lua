@@ -49,6 +49,7 @@ nmap('<leader>q', 'q', 'Record macro')
 local terminal = require 'kroka_2025.terminal'
 
 nmap('<leader>j', terminal.toggle, 'Toggle terminal')
+nmap('<leader>gg', require('kroka_2025.lazygit').open, 'Lazygit')
 -- close from inside the terminal (<leader> is Space, unusable in terminal mode)
 vim.keymap.set('t', '<C-q>', function()
   vim.cmd 'stopinsert'

@@ -11,6 +11,9 @@ require('tokyonight').setup {
   on_highlights = function(hl, c)
     -- default separator is nearly the same as the background
     hl.WinSeparator = { fg = c.blue0, bold = true }
+    -- accent for the oil float, so it reads as its own window
+    hl.OilFloatBorder = { fg = c.blue, bg = c.bg_float }
+    hl.OilFloatTitle = { fg = c.bg_float, bg = c.blue, bold = true }
   end,
 }
 

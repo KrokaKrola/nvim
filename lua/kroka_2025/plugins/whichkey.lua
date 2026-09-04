@@ -71,6 +71,8 @@ wk.add {
   { '<leader>t', group = 'Toggle' },
   { '<leader>f', desc = 'Format buffer' },
   { '<leader>j', desc = 'Toggle terminal' },
+  { '<leader>g', group = 'Git' },
+  { '<leader>gg', desc = 'Lazygit' },
   { '<leader>e', desc = 'Diagnostic float' },
   { '<leader>q', desc = 'Record macro' },
   { '<leader>-', desc = 'Oil (float)' },
