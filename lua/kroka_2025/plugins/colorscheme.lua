@@ -1,23 +1,43 @@
 vim.pack.add {
-  { src = 'https://github.com/folke/tokyonight.nvim' },
+  { src = 'https://github.com/catppuccin/nvim' },
 }
 
-require('tokyonight').setup {
+require('catppuccin').setup {
+  flavour = 'mocha',
   styles = {
-    comments = { italic = false },
+    comments = {},
   },
   -- dim inactive splits so the focused one is obvious
-  dim_inactive = true,
-  on_highlights = function(hl, c)
-    -- default separator is nearly the same as the background
-    hl.WinSeparator = { fg = c.blue0, bold = true }
-    -- accent for the oil float, so it reads as its own window
-    hl.OilFloatBorder = { fg = c.blue, bg = c.bg_float }
-    hl.OilFloatTitle = { fg = c.bg_float, bg = c.blue, bold = true }
+  dim_inactive = { enabled = true },
+  custom_highlights = function(c)
+    return {
+      -- default separator is nearly the same as the background
+      WinSeparator = { fg = c.blue, bold = true },
+      -- accent for the oil float, so it reads as its own window
+      OilFloatBorder = { fg = c.blue, bg = c.mantle },
+      OilFloatTitle = { fg = c.mantle, bg = c.blue, bold = true },
+      -- VS Code-style gutter: green add, blue change, red delete
+      GitSignsAdd = { fg = c.green },
+      GitSignsChange = { fg = c.blue },
+      GitSignsChangedelete = { fg = c.blue },
+      GitSignsDelete = { fg = c.red },
+      GitSignsTopdelete = { fg = c.red },
+      GitSignsUntracked = { fg = c.green },
+    }
   end,
+  integrations = {
+    gitsigns = true,
+    native_lsp = { enabled = true },
+    telescope = { enabled = true },
+    treesitter = true,
+    which_key = true,
+    mason = true,
+    dap = true,
+    dap_ui = true,
+  },
 }
 
-vim.cmd.colorscheme 'tokyonight-night'
+vim.cmd.colorscheme 'catppuccin'
 
 -- thicker separator glyph than the default thin line
 vim.opt.fillchars:append { vert = '│', horiz = '─' }

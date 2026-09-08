@@ -62,7 +62,9 @@ local servers = { 'lua_ls', 'pyright', 'ruff', 'gopls', 'vtsls', 'clangd', 'json
 vim.lsp.config('rust_analyzer', {
   settings = {
     ['rust-analyzer'] = {
-      cargo = { allFeatures = true },
+      -- flycheck gets its own target dir so clippy runs don't fight `cargo run`
+      -- in a terminal over the target lock and artifact fingerprints
+      cargo = { targetDir = true },
       checkOnSave = true,
       check = { command = 'clippy' },
     },
@@ -126,10 +128,15 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('gI', builtin.lsp_implementations, 'Goto implementation')
     map('<leader>D', builtin.lsp_type_definitions, 'Type definition')
     map('<leader>ds', builtin.lsp_document_symbols, 'Document symbols')
+    map('<leader>sm', function()
+      builtin.lsp_document_symbols { symbols = { 'function', 'method' } }
+    end, 'Document functions & methods')
     map('<leader>ws', builtin.lsp_dynamic_workspace_symbols, 'Workspace symbols')
     map('<leader>rr', vim.lsp.buf.rename, 'Rename symbol')
     map('<leader>ca', vim.lsp.buf.code_action, 'Code action')
-    map('gh', vim.lsp.buf.hover, 'Hover documentation')
+    map('gh', function()
+      vim.lsp.buf.hover { border = 'rounded', max_width = 80, max_height = 20 }
+    end, 'Hover documentation')
     map('gl', vim.diagnostic.open_float, 'Show line diagnostics')
     map('gD', vim.lsp.buf.declaration, 'Goto declaration')
   end,

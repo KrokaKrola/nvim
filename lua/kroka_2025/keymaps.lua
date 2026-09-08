@@ -43,6 +43,9 @@ vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' }
 nmap('q', '<cmd>wqa<CR>', 'Write all and quit')
 nmap('Q', '<cmd>qa!<CR>', 'Quit without saving')
 
+-- Alias for common capitalized typo of :wa
+vim.api.nvim_create_user_command('Wa', 'wa<bang>', { bang = true })
+
 -- macro recording, displaced by the q mapping above
 nmap('<leader>q', 'q', 'Record macro')
 
