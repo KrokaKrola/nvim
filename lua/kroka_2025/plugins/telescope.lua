@@ -48,3 +48,7 @@ vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = 'Search diagnost
 vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = 'Resume last search' })
 vim.keymap.set('n', '<leader>ss', builtin.treesitter, { desc = 'Search symbols (treesitter)' })
 vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = 'Find buffers' })
+vim.keymap.set('n', '<leader>/', builtin.current_buffer_fuzzy_find, { desc = 'Search in current buffer' })
+vim.keymap.set('n', '<leader>s/', function()
+  builtin.live_grep { grep_open_files = true, prompt_title = 'Grep open buffers' }
+end, { desc = 'Grep in open buffers' })

@@ -8,6 +8,9 @@ vim.g.have_nerd_font = true
 -- 24-bit color; required by modern colorschemes
 vim.opt.termguicolors = true
 
+-- border on all floats (LSP hover, signature, diagnostics, blink docs)
+vim.o.winborder = 'rounded'
+
 -- Make line numbers default
 -- vim.opt.number = true
 vim.opt.relativenumber = true

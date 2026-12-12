@@ -12,11 +12,25 @@ require('blink.cmp').setup {
   appearance = { nerd_font_variant = 'mono' },
   completion = {
     documentation = { auto_show = true, auto_show_delay_ms = 200 },
+    menu = {
+      draw = {
+        columns = {
+          { 'kind_icon' },
+          { 'label', 'label_description', gap = 1 },
+          { 'source_name' },
+        },
+      },
+    },
   },
   sources = {
     default = { 'lsp', 'path', 'snippets', 'buffer' },
     providers = {
       snippets = {
+        -- no snippets in member access (`obj.` / `obj:`), only real members
+        should_show_items = function(ctx)
+          local before_cursor = ctx.line:sub(1, ctx.cursor[2])
+          return not before_cursor:match '[%.:]%w*$'
+        end,
         opts = {
           -- personal snippets in ~/.config/nvim/snippets, on top of friendly-snippets
           search_paths = { vim.fn.stdpath 'config' .. '/snippets' },

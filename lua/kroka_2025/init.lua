@@ -1,6 +1,7 @@
 require 'kroka_2025.options'
 require 'kroka_2025.keymaps'
 require 'kroka_2025.reload'
+require 'kroka_2025.user_commands'
 require 'kroka_2025.plugins.colorscheme'
 require 'kroka_2025.plugins.whichkey'
 require 'kroka_2025.plugins.gitsigns'
